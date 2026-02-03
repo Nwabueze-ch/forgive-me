@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>I’m Sorry Elma 🤍</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(to bottom,#fde2e2,#fff);
+    text-align:center;
+    overflow:hidden;
+  }
+
+  .page{display:none;padding:40px 20px;}
+  .active{display:block;}
+
+  .start-btn{
+    margin-top:40vh;
+    padding:25px 40px;
+    font-size:1.5em;
+    border:none;
+    border-radius:50px;
+    background:#c9184a;
+    color:#fff;
+    cursor:pointer;
+    animation:bounce 1.5s infinite;
+  }
+
+  @keyframes bounce{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-15px)}
+  }
+
+  h1{color:#9d0208}
+
+  #typingText{
+    font-size:1.15em;
+    color:#444;
+    line-height:1.6;
+    min-height:140px;
+  }
+
+  .forgive-btn{
+    display:none;
+    margin-top:25px;
+    padding:15px 40px;
+    border:none;
+    border-radius:30px;
+    background:#c9184a;
+    color:white;
+    font-size:1.1em;
+    cursor:pointer;
+  }
+
+  .final{
+    display:none;
+    font-size:1.2em;
+    color:#7a001f;
+    min-height:90px;
+    margin-top:30px;
+  }
+
+  .emoji{
+    display:inline-block;
+    animation:bounce 1.2s infinite;
+  }
+
+  /* Tears */
+  .tear{
+    position:absolute;
+    animation:fall 4s linear;
+  }
+
+  @keyframes fall{
+    from{transform:translateY(-10vh);opacity:1}
+    to{transform:translateY(100vh);opacity:0}
+  }
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <button class="start-btn" onclick="startApology()">Please open 🥺🤍</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h1>I’m sorry, Elma 🤍</h1>
+
+  <div id="typingText"></div>
+
+  <button class="forgive-btn" id="forgiveBtn" onclick="forgive()">Forgive me 🤍</button>
+
+  <div class="final" id="finalBox"></div>
+</div>
+
+<!-- Background music -->
+<audio id="bgMusic">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const apologyText =
+  "I know I hurt you, and I won’t pretend it didn’t matter.\n" +
+  "I’ve thought deeply about my actions and how they affected you.\n" +
+  "You didn’t deserve the pain or the silence.\n\n" +
+  "Hurting you was never my intention.";
+
+  const finalText =
+  "Thank you for choosing forgiveness.\n" +
+  "I promise to do better, communicate better,\n" +
+  "and love you with more care than before.\n\n" +
+  "You mean so much to me.";
+
+  function startApology(){
+    document.getElementById("page1").classList.remove("active");
+    document.getElementById("page2").classList.add("active");
+    document.getElementById("bgMusic").play();
+    typeApology();
+    startTears();
+  }
+
+  function typeApology(){
+    let i=0;
+    const box=document.getElementById("typingText");
+    box.innerHTML="";
+
+    function type(){
+      if(i<apologyText.length){
+        let ch=apologyText[i];
+        if(ch=="\n") ch="<br>";
+        box.innerHTML+=ch;
+        i++;
+        setTimeout(type,45);
+      }else{
+        document.getElementById("forgiveBtn").style.display="inline-block";
+      }
+    }
+    type();
+  }
+
+  function forgive(){
+    const box=document.getElementById("finalBox");
+    box.style.display="block";
+    box.innerHTML="";
+    let i=0;
+    const msg = finalText + "<br><br><span class='emoji'>🤍🙏</span>";
+
+    function typeFinal(){
+      if(i<msg.length){
+        box.innerHTML+=msg[i];
+        i++;
+        setTimeout(typeFinal,50);
+      }
+    }
+    typeFinal();
+  }
+
+  function startTears(){
+    setInterval(()=>{
+      let t=document.createElement("div");
+      t.className="tear";
+      t.innerHTML="💧";
+      t.style.left=Math.random()*100+"vw";
+      t.style.fontSize=(Math.random()*15+10)+"px";
+      document.body.appendChild(t);
+      setTimeout(()=>t.remove(),4000);
+    },650);
+  }
+</script>
+
+</body>
+</html>
